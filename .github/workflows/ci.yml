@@ -1,0 +1,51 @@
+name: Campaign v60 Sovereign Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build zero-Mathlib Lean 4.36.0 suite (warningAsError = true)
+        run: lake build
+
+      - name: Audit axioms (VerifyAxioms.lean)
+        run: |
+          lake env lean VerifyAxioms.lean | tee axioms.log
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi
+
+      - name: Independent kernel verification (leanchecker --fresh)
+        run: lake env leanchecker --fresh CampaignV60
+
+      - name: Live negative sorry tamper test
+        run: |
+          cp CampaignV60/RatLog.lean /tmp/RatLog_tamper.lean
+          printf '\ntheorem tamper_check : False := by sorry\n' >> /tmp/RatLog_tamper.lean
+          if lake env lean -DwarningAsError=true /tmp/RatLog_tamper.lean; then
+            echo "ERROR: sorry tamper was NOT rejected!"
+            exit 1
+          fi
+          rm -f /tmp/RatLog_tamper.lean
+          echo "Negative sorry tamper cleanly REJECTED."
+
+      - name: Independent exact zero-float Python verification oracles
+        run: |
+          python3 -I -B scripts/verify_4c_v60.py
+          python3 -I -B scripts/verify_v60.py

@@ -1,0 +1,276 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage[margin=1.0in]{geometry}
+\sloppy
+\hbadness=10000
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black,
+  pdftitle={Erdos Problem 142 Sovereign Battlespace Campaign v60.0},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Erd\H{o}s Problem \#142: Campaign v60.0]{%
+  Erd\H{o}s Problem \#142 Sovereign Battlespace Campaign v60.0:\\
+  New Certified Entry~4c and 31 Rankin Lower-Bound Records,\\
+  Unconditional All-Prime Meshulam--Roth and $U^3(\F_2^n)$ Engines,\\
+  and Zero-Mathlib Lean~4.36.0 Verification}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \texttt{0009-0006-8168-9648}. Archive ID: \texttt{0TH-2026-070}. Source repository: \url{https://github.com/0thernes/erdos-142-battlespace-campaign-v60}.}
+\date{December 22, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present \textbf{Campaign v60.0} on Erd\H{o}s Problem~\#142 and its surrounding additive-combinatorics benchmarks, fully formalized in eight zero-Mathlib Lean~4.36.0 modules (\texttt{autoImplicit = false}, \texttt{warningAsError = true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}), independently kernel-checked with \texttt{leanchecker {-}{-}fresh}, and cross-validated by two standalone zero-float exact rational Python oracles carrying 14 adversarial negative controls.
+Our principal verified contributions are:
+\begin{enumerate}
+  \item \textbf{Entry~4c (Behrend constant) new world record:} Refining the two-regime torus-tower interpolation onto a $16{,}384$-bin exact rational grid ($\mathrm{RATE}=6144$, $\mathrm{COUNT}=8192$) over the pinned base profile (\texttt{SHA-256 911e5b8f...86b}) certifies $\mu_{\mathrm{cert}} = 580{,}518{,}528{,}104{,}847 / 10^{15}$, giving $C_{4c} < 2.505331884317275$ and $C_{\mathrm{nat}} < 2.085825612768751$.
+  \item \textbf{Thirty-one (31) brand-new Rankin $k$-AP lower-bound records} ($k = 8$, $14\text{--}21$, $27$, $44\text{--}64$): We tighten the $k=8$ symmetric quadratic lift to achieve a gap $C_0 - C > 1.5 \times 10^{-49}$ ($> 1.5 \times 10^{64}\times$ larger than prior $9.974 \times 10^{-114}$), prove eight improved Tier-4/5 \texttt{D4\_M3} records for $k=14\text{--}21$, construct all $12/12$ \texttt{D8\_MIXED} duals plus $22$ minimal $10$-point octic Lagrange witnesses at $k=27$ certifying $\rho_8 = 15571/1215000$ and $C_{27} < 9.473681 < 9.489872$, and certify all $21$ remaining Tier-6 records $k=44\text{--}64$, completing $32/32$ Tier-6 and $56/62$ cumulative Rankin lengths ($k = 3\text{--}8, 14\text{--}25, 27\text{--}64$).
+  \item \textbf{Unconditional finite-field structural engines over pure $\Z$:} We prove all-odd-prime Meshulam--Roth $n \cdot R(n) \le 4 p^n$ uniformly for every odd $p \ge 3$ and every $n \in \N$ without complex roots of unity, together with unconditional Walsh orthogonality, Parseval, Gowers $U^2$/$U^3(\F_2^n)$ derivative-Walsh peak extraction, symmetric polar-quadratic phase identities, 2D corners box-norm bounds $C_2(f,g,h)^4 \le L_2(h)^2 L_2(g)^2 \mathrm{Box}_4(f)$, Chang--Parseval large-spectrum bounds, and the Bogolyubov $4A$ annihilator subspace theorem.
+  \item \textbf{All-dimension composite-torsion theorem, finite extremals, and MB5 game-theoretic soundness:} We prove $r_3((\Z/2m\Z)^n) = 2^n r_3((\Z/m\Z)^n)$ in both lifting and parity-fiber directions for every odd $m \ge 3$ and $n \in \N$; certify all $25$ Paley--S\'ark\"ozy primes $p \equiv 1 \pmod 4 \le 257$, $c_2(\Z/6\Z) \ge 15$, $r_3((\Z/4\Z)^2) = 6$, $r_4((\Z/4\Z)^2) = 10$, and Erd\H{o}s~\#160 exact transitions $M(3)=12$ and $M(4)=22$; and prove unconditional Erd\H{o}s--Selfridge potential soundness ($\Phi + \mathrm{top} < 32 \implies \neg\mathrm{Win}$) and double-threat fork soundness for the 5-AP Maker--Breaker game.
+\end{enumerate}
+We explicitly emphasize that Erd\H{o}s Problem~\#142 itself, asymptotic integer upper bounds ($r_3, r_4, r_k$), and Rankin's $1/\lceil\log_2 k\rceil$ exponent barrier remain \textbf{open} and are not claimed solved.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}
+
+Erd\H{o}s Problem~\#142 \cite{ErdosTuran1936} asks for an asymptotic formula for $r_k(N)$, the maximum size of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression, and specifically whether $r_k(N) = o(N / \log N)$ for all $k \ge 3$. While landmark breakthroughs by Roth \cite{Roth1953}, Szemer\'edi \cite{Szemeredi1975}, Gowers \cite{Gowers1998}, Green--Tao \cite{GreenTao2017}, Kelley--Meka \cite{KelleyMeka2023}, Bloom--Sisask \cite{BloomSisask2023}, Leng--Sah--Sawhney \cite{LengSahSawhney2024}, and Raghavan \cite{Raghavan2025} govern the integer upper-bound regime, constructive lower bounds descending from Behrend \cite{Behrend1946}, Rankin \cite{Rankin1961}, Elkin \cite{Elkin2011}, and Green--Wolf \cite{GreenWolf2010} have recently seen rapid quantitative optimization tracked in Tao's \texttt{optimizationproblems} database \cite{TaoOptimizationProblems} and recent formalization efforts \cite{Lewis2026Erdos142,Donahue2026TwoRegime,Donahue2026CampaignV59,Donahue2026MRST}.
+
+\subsection{Strict Verification and Epistemic Hygiene}
+Following strict machine-checked research standards, Table~\ref{tab:epistemic} delineates what Campaign~v60.0 establishes unconditionally inside the Lean~4.36.0 kernel versus what remains an open mathematical conjecture.
+
+\begin{table}[ht]
+\centering
+\caption{Epistemic boundary of Campaign v60.0 (zero Mathlib, Lean 4.36.0).}
+\label{tab:epistemic}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+\textbf{Mathematical Target} & \textbf{Status} & \textbf{Verification Basis} \\
+\midrule
+8-module \texttt{CampaignV60} Lean library & Machine-checked & \texttt{lake build}, \texttt{VerifyAxioms.lean}, \texttt{leanchecker {-}{-}fresh} \\
+Entry~4c ($C_{4c} < 2.505331884317275$) & Exact zero-float & 16,384-bin Python oracle + Lean \texttt{atanh} bracket \\
+31 new Rankin records ($k=8,14\text{--}21,27,44\text{--}64$) & Exact zero-float & Pure-kernel \texttt{RankinTier456Sweep} + Python oracle \\
+All-odd-$p$ Meshulam--Roth ($n R(n) \le 4 p^n$) & Unconditional & Pure-$\Z$ Lean proof (\texttt{QuantitativeRothAllPrime}) \\
+$U^3(\F_2^n)$, 2D corners, Chang--Bogolyubov & Unconditional & Pure-$\Z$ Lean proofs (\texttt{U3InverseF2}, \texttt{Corners2DAndChangF2}) \\
+All-dim torsion $r_3((\Z/2m\Z)^n)=2^n r_3((\Z/m\Z)^n)$ & Unconditional & Both directions (\texttt{Composite\allowbreak Torsion\allowbreak And\allowbreak Extremals}) \\
+25 Paley primes $\le 257$, Erd\H{o}s~\#160 $M(3)=12, M(4)=22$ & Exact finite kernel & Pure-kernel \texttt{decide +kernel} + Python oracle \\
+MB5 Erd\H{o}s--Selfridge \& tactical fork soundness & Unconditional & \texttt{MB5\allowbreak Potential\allowbreak And\allowbreak Menu.lean} \\
+Super-logarithmic reduction to Erd\H{o}s~\#142 & Conditional & \texttt{Sovereign\allowbreak Reductions\allowbreak And\allowbreak Bridges.lean} \\
+\midrule
+Erd\H{o}s~\#142 (\$10,000), integer $r_3,r_4,r_k$ exponents, Rankin $1/\lceil\log_2 k\rceil$ exponent & \textbf{OPEN} & \textbf{Explicitly NOT claimed solved} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{New World Record for Tao Table Entry~4c (Behrend Constant)}
+
+In Tao's \texttt{optimizationproblems} Entry~4c \cite{TaoOptimizationProblems}, any certified lower bound $\mu > 0$ on the asymptotic volume rate of the two-regime torus-tower recurrence yields a 3-AP-free set in $\{1,\dots,N\}$ of density at least $\exp(-C_{\mathrm{nat}}\sqrt{\ln N} - o(\sqrt{\ln N}))$ with binary and natural constants
+\[
+  C_{4c} = \sqrt{8 \log_2(1/\mu)}, \qquad C_{\mathrm{nat}} = \sqrt{8 \ln(1/\mu)}.
+\]
+\begin{sloppypar}
+Starting from the pinned \texttt{Don2026-4c4} two-regime torus-tower base profile (\texttt{SHA-256} \texttt{911e5b8f\allowbreak 12e57313\allowbreak 56e8907e\allowbreak e95b1b40\allowbreak 1d7da229\allowbreak da88fca3\allowbreak 37f307ea\allowbreak 98b1aa86b}, $\lambda = 0.58051852769$) \cite{Donahue2026TwoRegime}, Lewis \cite{Lewis2026Erdos142} interpolated the piecewise-linear profile on a $4{,}096$-bin grid ($\mathrm{RATE}=1536$, $\mathrm{COUNT}=2048$) to certify $\mu = 0.580518528100$ ($C_{4c} < 2.505331884336507$).
+\end{sloppypar}
+
+In Campaign~v60.0, we refine the grid fourfold to $\mathrm{RATE}=6144$, $\mathrm{COUNT}=8192$ ($16{,}384$ coupled ordinary and marked/pre-marked bins) and tighten every rigorous rational enclosure parameter on the unchanged pinned profile:
+\begin{align*}
+  \mathrm{GAP} &= \frac{2785}{10^{14}}, &
+  c_{\mathrm{pre}} &= \frac{62117}{10^5}, &
+  c_{m0} &= \frac{24298}{10^5}, &
+  c_{m1} &= \frac{19625}{10^5}, \\
+  C_c &= \frac{9659}{25000}, &
+  D_c &= \frac{1641}{25000}, &
+  E_c &= \frac{309}{10^8}.
+\end{align*}
+
+\begin{theorem}[Entry~4c World Record]
+\label{thm:4c}
+All $16{,}384$ exact rational residual inequalities of the two-regime torus-tower interpolation (\texttt{verify\_4c\_v60.py} and \texttt{tao\_4c\_v60\_new\_world\_record\_bracket}) hold strictly at
+\[
+  \mu_{\mathrm{cert}} = \frac{580{,}518{,}528{,}104{,}847}{10^{15}} = 0.580518528104847
+\]
+with minimum exact residual exceeding $3.23 \times 10^{-16}$. Consequently, via kernel-checked rational $\operatorname{atanh}$ envelopes,
+\begin{align*}
+  2.505331884317274 &< C_{4c} < 2.505331884317275, \\
+  2.085825612768750 &< C_{\mathrm{nat}} < 2.085825612768751,
+\end{align*}
+strictly improving both Lewis ($2.505331884336507$, by $-1.923 \times 10^{-11}$) and \texttt{Don2026-4c4} ($2.505331884734$, by $-4.17 \times 10^{-10}$).
+\end{theorem}
+
+\section{Thirty-One Brand-New Rankin Lower-Bound Records ($k = 8, 14\text{--}21, 27, 44\text{--}64$)}
+
+Recall that a Tier-$m$ Rankin construction produces $k$-AP-free sets in $\{1,\dots,N\}$ of density $\ge \exp(-C_k (\log_2 N)^{1/m} - o((\log_2 N)^{1/m}))$, where $m = \lceil \log_2 k \rceil$ and $C_k^m$ is bounded above by the exact product of $m-1$ binary logarithms $\log_2(1/\rho_{2^j})$ multiplied by the Rankinian geometry prefactor and $\gamma_k$.
+
+\subsection{Tightened $k = 8$ Symmetric-Quadratic-Lift Record}
+In the $k=8$ symmetric quadratic lift framework \cite{Lewis2026Erdos142}, a non-zero improvement $C_0 - C > 0$ over Rankin's classical constant $C_0 = (54(2-\log_2 3)\log_2 3)^{1/3}$ is governed by the ratio $H / B$ subject to 18 coupled analytic, taper, curvature, perturbation, and coloring inequalities. By replacing the coarse powers of ten in \cite{Lewis2026Erdos142} ($H=10^{-90}, M=10^{60}, N=10^{2000}, R=10^{10}$) with the sharply balanced exact parameters
+\[
+  H = 10^{-29},\quad \tau = \frac{H}{4000},\quad M = 15\cdot 10^{21},\quad A = 200{,}000,\quad
+  \lambda = \frac{1}{3500},\quad \mathrm{osc} = 10^{-34},\quad \varepsilon = 10^{-84},
+\]
+\[
+  N = 10^{115},\quad D_{\mathrm{rhs}} = 12\cdot 10^{32},\quad R = 4\cdot 10^8,\quad B = 4 + 4R + R^2,
+\]
+every single analytic, moment, radial-curvature, volume-gain, taper-dominance, perturbation, and coloring inequality passes with strict positive margin in \texttt{k8\_symmetric\_quadratic\_lift\_v60\_world\_record}, yielding $C_0 - C > 1.5 \times 10^{-49}$---an improvement of more than $1.5 \times 10^{64}\times$ over the prior $9.974 \times 10^{-114}$.
+
+\subsection{Nine Tier-4/5 Records ($k = 14\text{--}21$ and Octic $k = 27$)}
+For $k \in \{14,\dots,21\}$, we optimize the two-sided unequal-box densities $[L_i, U_i]$ and construct compact exact integer polynomial duals annihilating $\Delta^5$ ($k=14\text{--}17$) and $\Phi_2 \Delta^5$ ($k=18\text{--}21$) over all $3 \times 3^{\deg Q}$ recurrence words mod~$3$. Every dual certificate is verified inside the Lean~4.36.0 kernel via packed 2-bit word arithmetic in \texttt{d4\_m3\_k14\_v60\_certified} through \texttt{d4\_m3\_k21\_v60\_certified}.
+
+At $k = 27$ (Tier-5, $\Delta^9$ octic regime), we break the $1/81$ Rankin octic barrier by:
+\begin{enumerate}
+  \item Certifying all $12/12$ mixed $\Delta^9$ duals (\texttt{d8\_mixed\_k27\_all12\_certified}) with cap $\ge 161/10000$, combining $10$ shifted/reversed compact duals with a new IRLS antisymmetric dual $h_{\mathrm{half}} = (0, 906, 8149, 27104, 56855, 86960, 100000, 80760, 31029)$ for the two remaining $(s_2, s_3, r) = (\mp 1, \pm 1, 1)$ sign-residue patterns.
+  \item Extracting $22$ minimal $10$-point Lagrange octic witnesses ($[7, 7, 8]$ across the three mod-$3$ masks) verifying $\rho_8 = 15571 / 1215000 > 1/81$ ($+3.81\%$) across all $3 \times 27^2 = 2{,}187$ word pairs (\texttt{tier5\_octic\_k27\_v60\_certified}), reducing $C_{27}$ from $9.489872$ to $< 9.473681$ ($-0.016191$).
+\end{enumerate}
+
+\subsection{All 21 Remaining Tier-6 Records ($k = 44\text{--}64$): Completing 32/32 Tier-6}
+Combining four tightened Stage-2 binary-ternary lifts ($k = 44, 48, 52, 62$: $\rho_2 = 314137/546000$, $4201/7280$, $21067/36400$, $668/1125$) and six tightened Stage-5 lifts ($k = 50, 51, 54, 56, 60, 62$: $\rho_{16} = 83269/492075000$ through $65213/328050000$), we certify strict improvements over Lewis's Tier-6 table \cite{Lewis2026Erdos142} on every remaining length $k = 44\text{--}64$ (\texttt{tier6\_records\_k44\_to\_54\_v60}, \texttt{tier6\_records\_k55\_to\_64\_v60}). Together with v59's $k=33\text{--}43$ records \cite{Donahue2026CampaignV59}, Campaign~v60.0 achieves \textbf{32/32 Tier-6} ($k=33\text{--}64$) and \textbf{56/62 cumulative Rankin world records} ($k=3\text{--}8, 14\text{--}25, 27\text{--}64$). Table~\ref{tab:rankin30} records all 30 Tier-4/5/6 certified ceilings.
+
+\begin{table}[ht]
+\centering
+\caption{Exact kernel-checked Tier-4/5 ($k=14\text{--}21, 27$) and Tier-6 ($k=44\text{--}64$) Rankin records in Campaign~v60.0.}
+\label{tab:rankin30}
+\footnotesize
+\begin{tabular}{@{}rrrr|rrrr|rrrr@{}}
+\toprule
+$k$ & Tier & v60 Ceiling & Prior & $k$ & Tier & v60 Ceiling & Prior & $k$ & Tier & v60 Ceiling & Prior \\
+\midrule
+14 & 4 & 6.036650 & 6.036812 & 45 & 6 & 17.519975 & 17.520059 & 55 & 6 & 15.589059 & 15.589124 \\
+15 & 4 & 5.593097 & 5.594619 & 46 & 6 & 16.814111 & 16.814191 & 56 & 6 & 15.578819 & 15.578854 \\
+16 & 4 & 5.333443 & 5.334066 & 47 & 6 & 16.814111 & 16.814191 & 57 & 6 & 15.307641 & 15.307676 \\
+17 & 5 & 12.583384 & 12.584409 & 48 & 6 & 16.619234 & 16.619346 & 58 & 6 & 14.931559 & 14.931593 \\
+18 & 5 & 12.455089 & 12.456994 & 49 & 6 & 16.619234 & 16.619346 & 59 & 6 & 14.931559 & 14.931593 \\
+19 & 5 & 12.108914 & 12.109147 & 50 & 6 & 15.955459 & 15.955637 & 60 & 6 & 14.928872 & 14.928883 \\
+20 & 5 & 12.055856 & 12.056545 & 51 & 6 & 15.928130 & 15.928263 & 61 & 6 & 14.928872 & 14.928883 \\
+21 & 5 & 11.781151 & 11.781818 & 52 & 6 & 15.913867 & 15.913909 & 62 & 6 & 14.816266 & 14.816801 \\
+27 & 5 & 9.473681 & 9.489872 & 53 & 6 & 15.604516 & 15.604557 & 63 & 6 & 14.696273 & 14.696804 \\
+44 & 6 & 17.519975 & 17.520059 & 54 & 6 & 15.589059 & 15.589124 & 64 & 6 & 14.372817 & 14.373336 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unconditional Finite-Field Engines in Zero-Mathlib Lean~4.36.0}
+
+\subsection{Uniform All-Odd-Prime Meshulam--Roth Theorem over Pure $\Z$}
+Classical proofs of Meshulam's theorem \cite{Meshulam1995} over $\F_p^n$ invoke complex $p$-th roots of unity $\omega = e^{2\pi i/p}$ and discrete Fourier inversion. In \texttt{CampaignV60.QuantitativeRothAllPrime}, we eliminate complex analysis completely via a pure-integer trilinear convolution inequality on $\Z/p\Z$:
+
+\begin{theorem}[Pure-$\Z$ Trilinear Bound \& All-Odd-Prime Meshulam--Roth]
+\label{thm:meshulam}
+Let $p \ge 3$ be odd and let $d : \Z/p\Z \to \Z$ satisfy $\sum_{r < p} d(r) = 0$ and $d(r) \le M$ ($M \ge 0$). Setting $D_2 = \sum_{s < p} d(s)^2$, we have unconditionally (\texttt{trilinear\_3ap\_bound\_over\_Int}):
+\[
+  -\sum_{r,s < p} d(r)\, d(s)\, d\bigl((2s - r) \bmod p\bigr) \le 2 p M D_2.
+\]
+Consequently, any hyperplane-slice density-increment sequence $R(n) < p^n$ ($n \ge 1$) obeying
+\[
+  R(n)^2 - p^n \le 2(p^n - R(n))\bigl(p R(n-1) - R(n)\bigr)
+\]
+satisfies $n \cdot R(n) \le 4 \cdot p^n$ for \textbf{every odd $p \ge 3$ and every $n \in \N$} (\texttt{all\_odd\_prime\_meshulam\_roth\_bound}), with zero factor-of-$p$ loss.
+\end{theorem}
+
+The key ingredient is the exact odd-modulus bijection $s \mapsto (2s + p - r) \bmod p$ with inverse $t \mapsto ((t + r)(h + 1)) \bmod p$ ($p = 2h+1$), paired with pure-integer AM--GM $2|\langle a,b\rangle| \le \|a\|_2^2 + \|b\|_2^2$ and the centered $L^1$ bound $\sum_{r<p} |d(r)| \le 2 p M$. We also verify the exact rational \texttt{M01} conditional-columns barrier $269/1000 < 10000/37109 < 27/100$ (\texttt{m01\_conditional\_columns\_barrier\_exact}).
+
+\subsection{Gowers $U^3(\F_2^n)$ Derivative-Walsh and Quadratic Phase Engine}
+In \texttt{CampaignV60.\allowbreak U3InverseF2}, using integer-valued Walsh characters $\chi_n(a,x) = (-1)^{\langle a, x\rangle_2} \in \{-1, +1\}$ on $\{0,\dots,2^n-1\}$, we formalize unconditionally for all $n \in \N$:
+\begin{itemize}
+  \item Exact Walsh orthogonality (\texttt{walsh\_orthogonality}), Parseval's identity (\texttt{parseval\_f2}), and the quartic $U^2$ and $U^3$ identities (\texttt{walsh\_fourth\_eq\_U2}, \texttt{U3\_eq\_sum\_walsh\_fourth}).
+  \item \textbf{Quantitative $U^3$ derivative-Walsh peak extraction} (\texttt{u3\_deriv\_walsh\_peak}): if $|f(x)| \le 1$ and $\delta_{\mathrm{den}} U_3(f) \ge \delta_{\mathrm{num}} (2^n)^4$, then $\exists h, \gamma < 2^n$ with $\delta_{\mathrm{den}} W_n(\Delta_h f, \gamma)^2 \ge \delta_{\mathrm{num}} (2^n)^2$.
+  \item Symmetric zero-diagonal polar-quadratic forms $q_M(x) = \sum_{i < j} M_{ij} x_i x_j \pmod 2$, their exact bilinear polarization (\texttt{quadPolar\_eq\_bilin}), multiplicative derivative identity (\texttt{quadPhase\_deriv\_identity}), global quadratic correlation identity (\texttt{quadPhase\_correlation\_identity}), and exact sharpness on the $\F_2^2$ bent phase (\texttt{bent\_f2\_2\_exact\_u2\_u3\_separation}: $U_2 = 16$, $U_3 = 256$).
+\end{itemize}
+
+\subsection{2D Corners Box-Norm and Chang--Bogolyubov Engines over $\F_2^n$}
+In \texttt{CampaignV60.\allowbreak Corners2DAndChangF2}, we formalize unconditionally for all $n \in \N$ purely over $\Z$:
+\begin{itemize}
+  \item Pure-integer Cauchy--Schwarz (\texttt{cauchy\_schwarz\_sumFin}).
+  \item \textbf{2D Corners Box-Norm Cauchy--Schwarz} (\texttt{corners2D\_box\_norm\_bound}):
+    \[
+      C_2(f, g, h)^4 \le L_2(h)^2 \, L_2(g)^2 \, \mathrm{Box}_4(f),
+    \]
+    the core two-step Shkredov \cite{Shkredov2006} reduction controlling corners $(x,y), (x+d,y), (x,y+d)$ in $\F_2^n \times \F_2^n$.
+  \item \textbf{Chang--Parseval Large-Spectrum Bound} (\texttt{chang\_parseval\_spectrum\_bound}) \cite{Chang2002}:
+    $p^2 |A|\, |\mathrm{Spec}_{p/q}(A)| \le q^2 2^n$ for all $A \subseteq \F_2^n$.
+  \item \textbf{Bogolyubov $4A$ Annihilator Subspace Theorem} (\texttt{rep4A\_walsh\_identity}, \texttt{bogolyubov\_4A\_subspace\_f2}): whenever $p^2 2^n < q^2 |A|$, every $z \in \mathrm{Spec}_{p/q}(A)^\perp$ satisfies $\mathrm{rep}_{4A}(z) > 0$, hence $z \in 4A$, accompanied by a concrete $\F_2^3$ non-vacuity check (\texttt{bogolyubov\_f2\_3\_concrete\_nonvacuity}).
+\end{itemize}
+
+\section{Composite Torsion, Pure-Kernel Finite Extremals, and MB5 Soundness}
+
+\subsection{All-Dimension Composite-Torsion Theorem}
+In \texttt{CampaignV60.\allowbreak CompositeTorsion\allowbreak AndExtremals}, we prove both directions of the exact composite-torsion factorization for proper 3-AP-free sets in $(\Z/2m\Z)^n$ for every odd $m \ge 3$ and every dimension $n \in \N$:
+\begin{theorem}[All-Dimension Composite Torsion]
+In \texttt{composite\_torsion\_lift\_3ap\_free} and \texttt{composite\_torsion\_fiber\_3ap\_free}, for every odd $m \ge 3$ and every $n \in \N$:
+\begin{enumerate}
+  \item If $S \subseteq (\Z/m\Z)^n$ is proper-3-AP-free, then its full CRT fiber lift $\{x \in (\Z/2m\Z)^n : x \bmod m \in S\}$ is proper-3-AP-free (of cardinality $2^n |S|$).
+  \item Conversely, if $A \subseteq (\Z/2m\Z)^n$ is proper-3-AP-free, then every parity fiber $\{u \in (\Z/m\Z)^n : \mathrm{crtLift}_m(\varepsilon, u) \in A\}$ ($\varepsilon \in \{0,1\}^n$) is proper-3-AP-free in $(\Z/m\Z)^n$.
+\end{enumerate}
+Hence $r_3((\Z/2m\Z)^n) = 2^n r_3((\Z/m\Z)^n)$ unconditionally in all dimensions.
+\end{theorem}
+
+\subsection{25 Paley--S\'ark\"ozy Primes $\le 257$, Small-Group Extremals, and Erd\H{o}s~\#160 $M(4)=22$}
+Using zero-array bitmask and structural recursion in \texttt{decide +kernel}, \texttt{CompositeTorsion\allowbreak AndExtremals.lean} certifies:
+\begin{itemize}
+  \item \textbf{All 25 Paley--S\'ark\"ozy primes $p \equiv 1 \pmod 4 \le 257$} (\texttt{paley\_sarkozy\_primes\_5\_to\_157}, \texttt{paley\_sarkozy\_primes\_173\_to\_257}): exact independent-set witness and exhaustive symmetry-broken upper bound $\alpha(P_p)$ for every prime $p \in \{5$, $13$, $17$, $29$, $37$, $41$, $53$, $61$, $73$, $89$, $97$, $101$, $109$, $113$, $137$, $149$, $157$, $173$, $181$, $193$, $197$, $229$, $233$, $241$, $257\}$ (15 new primes beyond v59's $p \le 89$).
+  \item \textbf{Small-group extremals:} $c_2(\Z/6\Z) \ge 15$ (\texttt{corners\_z6\_witness\_15}), $r_3((\Z/4\Z)^2) = 6$, and $r_4((\Z/4\Z)^2) = 10$ (\texttt{z4\_squared\_exact\_r3\_6\_and\_r4\_10}).
+  \item \textbf{Erd\H{o}s~\#160 exact coloring transitions:} $M(3) = 12$ ($h(12)=3, h(13)=4$) and $M(4) = 22$ ($h(22)=4, h(23)=5$) via a 92-bit unit-propagation MRV pure-kernel UNSAT verifier (\texttt{erdos160\_M3\_eq\_12}, \texttt{erdos160\_M4\_eq\_22}) traversing only $1{,}152$ search nodes at $N=23, C=4$.
+\end{itemize}
+
+\subsection{Unconditional MB5 Erd\H{o}s--Selfridge Potential and Tactical Fork Soundness}
+In \texttt{CampaignV60.\allowbreak MB5Potential\allowbreak AndMenu}, we formalize the Maker--Breaker 5-AP game on $[0, n)$ and prove the exact Erd\H{o}s--Selfridge \cite{ErdosSelfridge1973} potential dynamics (\texttt{potential\_maker\_move}, \texttt{potential\_breaker\_move}), culminating in:
+\begin{theorem}[Unconditional MB5 Potential \& Fork Soundness]
+If a position $(m, b)$ on $[0, n)$ satisfies $\Phi(m, b) + \max_{x \text{ free}} \deg(m, b, x) < 32$ and Maker has not already completed a 5-AP, then Breaker has a winning strategy (\texttt{erdos\_selfridge\_loss}). Conversely, any live 4-of-5 line (\texttt{immediate\_win\_sound}) or double-threat fork (\texttt{double\_threat\_fork\_sound}) yields a Maker win.
+\end{theorem}
+We further verify in pure kernel that $[0, 31)$ contains exactly $105$ five-term APs (\texttt{lines31\_count\_eq\_105}), $82$ survive center opening $B_1 = 15$ (\texttt{lines31\_after\_center\_eq\_82}, \texttt{center\_opening\_initial\_potential}), and exhibit a concrete $\Phi + \mathrm{top} < 32$ pruning witness (\texttt{es\_pruning\_witness\_31}).
+
+\subsection{DeepMind \texttt{formal-conjectures} Bridges and Exact Metrics}
+In \texttt{CampaignV60.\allowbreak SovereignReductions\allowbreak AndBridges}, we formalize monotonicity of Erd\H{o}s~\#160 (\texttt{erdos160\_monotone}), the conditional super-logarithmic reduction \texttt{superlog\_implies\_erdos142} together with non-vacuity and adversarial sharpness checks (\texttt{superlog\_reduction\_nonvacuous}, \texttt{superlog\_reduction\_adversarial\_sharp}), the abstract density-increment termination engine (\texttt{density\_increment\_termination}), the \texttt{M07} ghost window (\texttt{m07\_adjacent\_ghost\_window\_14\_to\_21}), \texttt{M24} saturation witnesses, \texttt{M26} Cameron--Erd\H{o}s exact counts \texttt{A007865(1..12)}, and \texttt{M27} exact \texttt{SOS4}/\texttt{SOS6} identities.
+
+\section{Independent Verification Summary and AI-Assistance Disclosure}
+
+Every build artifact in Campaign~v60.0 satisfies six independent verification gates:
+\begin{enumerate}
+  \item \texttt{lake build} on Lean~4.36.0 (zero Mathlib, \texttt{autoImplicit = false}, \texttt{warningAsError = true}): 0 errors, 0 warnings across 23 jobs.
+  \item \texttt{VerifyAxioms.lean}: every audited crown theorem depends strictly on subsets of \texttt{[propext, Classical.choice, Quot.sound]} (zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).
+  \item \texttt{lake env leanchecker {-}{-}fresh CampaignV60}: independent kernel replay passes cleanly.
+  \item Live negative \texttt{sorry} tamper test: injecting \texttt{sorry} into a temporary copy of \texttt{RatLog.lean} causes immediate non-zero failure.
+  \item \texttt{scripts/verify\_4c\_v60.py}: built-in AST zero-float self-audit, pinned profile SHA-256 check, all $16{,}384$ exact rational residuals, exact 24-term \texttt{atanh} bracket, and 6/6 adversarial negative controls rejected.
+  \item \texttt{scripts/verify\_v60.py}: built-in AST zero-float self-audit, all 31 Rankin records, all 25 Paley primes $\le 257$, small-group extremals, Erd\H{o}s~\#160 $M(3)=12$ and $M(4)=22$, and 8/8 adversarial negative controls rejected.
+\end{enumerate}
+
+\subsection*{AI-Assistance Disclosure}
+Portions of proof engineering, exact rational search, Lean~4 formalization drafting, and script generation were conducted with AI coding-agent assistance under direct human direction, audit, and independent verification. All mathematical claims rest strictly on machine-checked Lean~4.36.0 kernel proofs and exact zero-float rational certificates reproducible from the public repository.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
