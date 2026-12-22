@@ -14,6 +14,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Verify SHA-256 manifest (strict cross-OS LF parity)
+        run: sha256sum --strict -c CHECKSUMS.sha256
+
       - name: Install elan and Lean 4.36.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
