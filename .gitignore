@@ -3,3 +3,15 @@ paper/build/
 __pycache__/
 *.pyc
 axioms.log
+CampaignV60/AdditiveGowersAndOP10to15.lean
+CampaignV60/Box3AndCorners3D.lean
+CampaignV60/CompositeTorsionAndNonAbelianM18.lean
+CampaignV60/CrootSisaskChangAndU3Bilinear.lean
+CampaignV60/ExtremalsAndTorsionV60.lean
+CampaignV60/GowersU3AndHigherOrderM03M04.lean
+CampaignV60/HigherOrderU4CompositeAndSOS.lean
+CampaignV60/RankinAndBehrendRecords.lean
+CampaignV60/RankinSweepV60.lean
+CampaignV60/RothF5AndGhostM01M07.lean
+CampaignV60/ShannonOddCyclesV60.lean
+CampaignV60/SingularitiesS1toS5AndOP21.lean

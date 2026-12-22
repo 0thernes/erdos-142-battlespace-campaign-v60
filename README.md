@@ -3,7 +3,7 @@
 **Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)  
 **Toolchain:** Lean `4.36.0` (Zero Mathlib · `autoImplicit = false` · `warningAsError = true`)  
-**Archive ID:** `0TH-2026-070`  
+**Archive ID:** `0TH-2026-071`  
 **License:** Apache-2.0
 
 ---
