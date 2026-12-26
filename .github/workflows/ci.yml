@@ -1,4 +1,4 @@
-name: Campaign v60 Sovereign Verification CI
+name: Campaign v60 verification
 
 on:
   push:
@@ -7,46 +7,49 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Verify SHA-256 manifest (strict cross-OS LF parity)
-        run: sha256sum --strict -c CHECKSUMS.sha256
+        shell: bash
+        run: |
+          sha256sum --strict -c CHECKSUMS.sha256
+          git ls-files | grep -vxF CHECKSUMS.sha256 > "$RUNNER_TEMP/expected"
+          cut -c67- CHECKSUMS.sha256 > "$RUNNER_TEMP/actual"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
 
       - name: Install elan and Lean 4.36.0
+        shell: bash
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$RUNNER_TEMP/elan.tar.gz"
+          (cd "$RUNNER_TEMP" && echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum --strict -c -)
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
 
       - name: Build zero-Mathlib Lean 4.36.0 suite (warningAsError = true)
         run: lake build
 
-      - name: Audit axioms (VerifyAxioms.lean)
+      - name: Require all 67 named reports and the exact placeholder diagnostic
         run: |
-          lake env lean VerifyAxioms.lean | tee axioms.log
-          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log; then
-            echo "FORBIDDEN AXIOM DETECTED"
-            exit 1
-          fi
+          python3 -B scripts/test_check_lean.py
+          python3 -I -B scripts/check_lean.py
 
       - name: Independent kernel verification (leanchecker --fresh)
         run: lake env leanchecker --fresh CampaignV60
-
-      - name: Live negative sorry tamper test
-        run: |
-          cp CampaignV60/RatLog.lean /tmp/RatLog_tamper.lean
-          printf '\ntheorem tamper_check : False := by sorry\n' >> /tmp/RatLog_tamper.lean
-          if lake env lean -DwarningAsError=true /tmp/RatLog_tamper.lean; then
-            echo "ERROR: sorry tamper was NOT rejected!"
-            exit 1
-          fi
-          rm -f /tmp/RatLog_tamper.lean
-          echo "Negative sorry tamper cleanly REJECTED."
 
       - name: Independent exact zero-float Python verification oracles
         run: |

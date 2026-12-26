@@ -91,3 +91,7 @@ import CampaignV60
 #print axioms CampaignV60.SovereignReductionsAndBridges.m24_saturation_pure_kernel_witnesses
 #print axioms CampaignV60.SovereignReductionsAndBridges.m26_cameron_erdos_exact_counts_1_to_12
 #print axioms CampaignV60.SovereignReductionsAndBridges.m27_sos4_sos6_exact_identities
+
+-- Recurrence hypotheses and the numerical obstruction
+#print axioms CampaignV60.Scope.bound_of_controlled_slices
+#print axioms CampaignV60.Scope.strict_size_alone_fails

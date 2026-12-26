@@ -1,0 +1,68 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.8in,bottom=0.83in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{142F40}
+\definecolor{sea}{HTML}{00685F}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Which hypotheses give the density bound?}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{\par\medskip{\sffamily\bfseries\large\color{ink}%
+\textcolor{sea}{#1}\hspace{0.75em}#2}\par}
+\newcommand{\N}{\mathbb N}
+\newcommand{\RR}{R(n)}
+\begin{document}
+{\small\sffamily\bfseries\color{sea}ERD\H{O}S \#142\quad / \quad CAMPAIGN V60.0
+\hfill 26 DECEMBER 2026}\par
+{\color{sea}\hrule height 1.3pt}
+\vspace{10pt}
+{\LARGE\bfseries\color{ink}Which hypotheses give the density bound?}\par
+This note clarifies the scope of the Meshulam--Roth entry in the abstract and
+summary table of the \href{https://github.com/0thernes/erdos-142-battlespace-campaign-v60/releases/tag/v1.0.0}{22 December edition}.
+The theorem in the body of that paper states a recurrence. The formal argument
+needs an input that supplies it.
+
+\head{1}{The recurrence in the original proof}
+Fix an integer $p\ge3$ and a function $R\colon\N\to\N$. Suppose
+$\RR<p^n$ for $n\ge1$. For each $n\ge1$ with $\RR>0$, assume
+\begin{equation}
+ \RR^2-p^n \ \le\ 2(p^n-\RR)\bigl(pR(n-1)-\RR\bigr).
+ \tag{1}
+\end{equation}
+Then $n\RR\le4p^n$ for every $n\in\N$. The Lean declaration
+\texttt{all\_odd\_prime\_meshulam\_roth\_bound} takes both assumptions.
+The numerical induction only uses $p\ge3$.
+
+\head{2}{A sufficient condition on slices}
+For each positive $\RR$ at $n\ge1$, supply a Lean \texttt{FpHyperplaneSystem}
+of size $\RR$ with all its fields, including oddness, the slice sums, Parseval
+and the three-term progression energy identity. Suppose every slice has size
+at most $R(n-1)$.
+
+\textit{Proof.} The increment lemma gives a slice of size $s$ such that
+\[
+  \RR^2-p^n\le 2(p^n-\RR)(ps-\RR)
+              \le 2(p^n-\RR)\bigl(pR(n-1)-\RR\bigr).
+\]
+The second inequality uses $s\le R(n-1)$ and $2(p^n-\RR)p\ge0$. This
+proves (1), so the induction applies. The declaration
+\texttt{bound\_of\_controlled\_slices} checks this composition. \hfill$\square$
+
+\head{3}{Why size alone is insufficient}
+Take $p=3$ and $R(n)=3^n-1$. The strict size condition holds. At $n=5$,
+$R(4)=80$ and $R(5)=242$. The two sides of (1) are $58{,}321$ and $-4$,
+respectively. The proposed conclusion also fails, since
+$5\cdot242=1{,}210>972=4\cdot243$. Lean checks both inequalities in
+\texttt{strict\_size\_alone\_fails}.
+
+Applying the bound to a concrete extremal function still requires constructing
+the systems and proving the slice estimates. The integer density hypothesis
+in \texttt{superlog\_implies\_erdos142} remains a separate question.
+
+\vfill
+{\color{sea}\hrule height 0.6pt}
+{\small\sffamily\color{ink}Lean 4.36.0\quad / \quad
+\href{https://github.com/0thernes/erdos-142-battlespace-campaign-v60/blob/main/CampaignV60/Scope.lean}{CampaignV60/Scope.lean}
+\hfill \texttt{lake build}\quad\texttt{python3 -B scripts/check\_lean.py}}
+\end{document}

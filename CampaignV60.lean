@@ -16,3 +16,4 @@ import CampaignV60.Corners2DAndChangF2
 import CampaignV60.CompositeTorsionAndExtremals
 import CampaignV60.MB5PotentialAndMenu
 import CampaignV60.SovereignReductionsAndBridges
+import CampaignV60.Scope
