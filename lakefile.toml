@@ -1,5 +1,5 @@
 name = "erdos_142_battlespace_campaign_v60"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["CampaignV60", "VerifyAxioms"]
 
 [leanOptions]

@@ -4,7 +4,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
 ORCID: 0009-0006-8168-9648
 
-Strict `#print axioms` audit for every crown theorem in Campaign v60.0.
+Ordered `#print axioms` audit for the 78 selected declarations in software edition 1.1.0.
 Every theorem must stay strictly within `[propext, Classical.choice, Quot.sound]`
 (zero `sorryAx`, zero `Lean.ofReduceBool`, zero custom axioms).
 -/
@@ -95,3 +95,18 @@ import CampaignV60
 -- Recurrence hypotheses and the numerical obstruction
 #print axioms CampaignV60.Scope.bound_of_controlled_slices
 #print axioms CampaignV60.Scope.strict_size_alone_fails
+
+-- Raw incidence counts, centred identities and a concrete affine square
+#print axioms CampaignV60.RawMoments.centred_pair
+#print axioms CampaignV60.RawMoments.centred_triple
+#print axioms CampaignV60.RawMoments.parseval_of_counts
+#print axioms CampaignV60.RawMoments.energy_of_counts
+#print axioms CampaignV60.RawMoments.bound_of_counts
+#print axioms CampaignV60.RawMoments.square_profile
+
+-- The two shifted inequalities and the sharp uniform shift at numerator two
+#print axioms CampaignV60.ShiftedBound.shifted_one
+#print axioms CampaignV60.ShiftedBound.shifted_two
+#print axioms CampaignV60.ShiftedBound.increment_of_counts
+#print axioms CampaignV60.ShiftedBound.shifted_of_counts
+#print axioms CampaignV60.ShiftedBound.shift_three_fails

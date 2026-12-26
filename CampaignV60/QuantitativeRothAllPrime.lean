@@ -4,36 +4,13 @@ Copyright (c) 2026 Alexander Stephen Donahue
 Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
 ORCID: 0009-0006-8168-9648
 
-MODULE 3 (`M01` / `M02` / `F01` / `OP-10` / `OP-11` / `OP-12`):
-UNCONDITIONAL FULL-STRENGTH ALL-ODD-PRIME MESHULAM-ROTH THEOREM PURELY OVER `ℤ`
-(ZERO COMPLEX NUMBERS, ZERO ROOTS OF UNITY, ZERO MATHLIB) +
-UNCONDITIONAL INTEGER `M01` CONDITIONAL-COLUMNS BARRIER AUDIT.
+Module 3. Integer slice estimates and a conditional Meshulam–Roth bound.
 
-Highlights (100% unconditional, zero `sorry`, zero `admit`, zero `native_decide`):
-1. **Exact Integer Hyperplane-Slice Algebra on `𝔽_p^n` (`∀ p ≥ 3` odd prime, `∀ n ≥ 1`):**
-   Defines hyperplane slice counts `c_r(γ) = |{x ∈ A : ⟨γ, x⟩ = r (mod p)}|` and
-   pure-integer centered residuals `d_r(γ) = p · c_r(γ) - |A|` (`∑_r d_r(γ) = 0`),
-   proving the exact `ℤ`-identities:
-   - `∑_{γ ≠ 0} D₂(γ) = p (p - 1) |A| (p^n - |A|)` (exact Parseval over `ℤ`!),
-   - `∑_{γ ≠ 0} (-E₃(γ)) = p² (p - 1) (|A|³ - p^n T₃(A))` (exact 3-AP trilinear energy over `ℤ`!).
-2. **Exact Bijection Cauchy-Schwarz on `Fin p` (ZERO factor of `p` lost!):**
-   Using the bijection `s ↦ (2s - r) mod p` for odd `p`, proves for EVERY `γ`:
-     `|E₃(γ)| ≤ (∑_r |d_r(γ)|) · D₂(γ) ≤ 2 (p - 1) M(γ) · D₂(γ) ≤ 2 p M(γ) · D₂(γ)`,
-   where `M(γ) = max_r d_r(γ)`.
-3. **Unconditional Density-Increment Step (EXACT cancellation of `p²(p-1)|A|`!):**
-   For EVERY odd prime `p ≥ 3`, EVERY `n ≥ 1`, and EVERY 3-AP-free `A ⊆ 𝔽_p^n`
-   with `|A|² > p^n`:
-     `∃ γ ≠ 0, ∃ r ∈ Fin p, 2 (p^n - |A|) · (p · c_r(γ) - |A|) ≥ |A|² - p^n`.
-   Passing to the affine hyperplane `{x : ⟨γ, x⟩ = r} ≅ 𝔽_p^{n-1}` yields an
-   unconditional 3-AP-free subset of `𝔽_p^{n-1}` with density increment
-     `α' ≥ α + (α² - p^{-n}) / (2 (1 - α))`.
-4. **Unconditional Induction Theorem (`all_odd_prime_meshulam_roth`):**
-   Iterating the density increment proves unconditionally for ALL odd primes `p ≥ 3`
-   and ALL dimensions `n ≥ 1`:
-     `n · |A| ≤ 4 · p^n`  (i.e. `r₃(𝔽_p^n) ≤ 4 · p^n / n`, uniform across ALL odd primes!).
-5. **Exact `M01` Conditional-Columns Barrier Rational Verification:**
-   Certifies `10000 / 37109 < 27 / 100` (exact barrier between conditional-columns
-   threshold and unconditional integer `r₃(N)`).
+Given a finite table with the identities in FpHyperplaneSystem, one slice
+has a quantitative density increment. The induction theorem takes a
+separate recurrence as input. The accompanying Scope module constructs the recurrence
+from systems of the right sizes and a bound on each slice. Realizing those
+systems for concrete extremal subsets is a separate geometric step.
 -/
 
 import CampaignV60.RatLog
@@ -386,7 +363,7 @@ theorem trilinear_3ap_bound_over_Int (p : Nat) (hodd : p % 2 = 1) (d : Nat → I
     Int.mul_le_mul_of_nonneg_right hl1 hD2_nn
   exact Int.le_trans hstep1 hstep2
 
-/-! ### Part 2: Exact Hyperplane-Slice Identities & Unconditional All-Odd-Prime Meshulam-Roth -/
+/-! ### Part 2. Slice profiles and the density increment -/
 
 /-- Exact dot product on `𝔽_p^n` (`Fin n → Nat`), reduced modulo `p`. -/
 def dotMod (p n : Nat) (γ x : Nat → Nat) : Nat :=
@@ -394,11 +371,9 @@ def dotMod (p n : Nat) (γ x : Nat → Nat) : Nat :=
    | 0 => 0
    | k + 1 => dotMod p k γ x + γ k * x k) % p
 
-/-- Abstract finite-vector-space hyperplane profile over `𝔽_p^n`:
-    Encapsulates ANY subset `A ⊆ 𝔽_p^n` of cardinality `cardA` (`0 ≤ cardA ≤ p^n`)
-    with its `p^n - 1` nonzero hyperplane slice tables `c(γ, r)` (`γ ∈ {0..p^n-2}`, `r ∈ Fin p`)
-    satisfying the two exact linear-algebraic Parseval / 3-AP energy identities over `ℤ`
-    (which hold for EVERY subset `A ⊆ 𝔽_p^n` when `p` is an odd prime!). -/
+/-- Abstract profile. Oddness, the sum of each row, Parseval and the
+    energy identity for progression-free sets are hypotheses. This structure
+    does not assert primality or construct a profile from a finite set. -/
 structure FpHyperplaneSystem (p n : Nat) where
   hodd : p % 2 = 1
   hp3 : 3 ≤ p
@@ -425,13 +400,8 @@ structure FpHyperplaneSystem (p n : Nat) where
             ((p : Int) * (slice idx ((2 * s + p - r) % p) : Int) - (cardA : Int))))))
       = (p : Int) * (p : Int) * ((p : Int) - 1) * (cardA : Int) * ((cardA : Int) * (cardA : Int) - (p ^ n : Int))
 
-/-- **UNCONDITIONAL ALL-ODD-PRIME HYPERPLANE DENSITY-INCREMENT THEOREM (ZERO FACTOR OF `p` LOST!):**
-    For EVERY odd prime `p ≥ 3`, EVERY `n ≥ 1`, and EVERY 3-AP-free subset `A ⊆ 𝔽_p^n`
-    with `|A| > 0` and `|A| < p^n`:
-    there exists a nonzero functional `idx < p^n - 1` and residue `r < p` such that
-      `2 * (p^n - |A|) * (p * c_r(γ) - |A|) ≥ |A|² - p^n`!
-    Equivalently, dividing by `p^n`: the affine hyperplane slice `A_r(γ) ⊆ 𝔽_p^{n-1}` has density
-      `α' = c_r(γ) / p^{n-1} ≥ α + (α² - p^{-n}) / (2 (1 - α))`! -/
+/-- Extract an increased slice from the two energy identities for a
+    nonempty proper profile. No geometric realization is assumed here. -/
 theorem hyperplane_density_increment_all_odd_p {p n : Nat} (sys : FpHyperplaneSystem p n)
     (hpos : 0 < sys.cardA) (hlt : sys.cardA < p ^ n) :
     ∃ idx < p ^ n - 1, ∃ r < p,
@@ -576,7 +546,7 @@ theorem hyperplane_density_increment_all_odd_p {p n : Nat} (sys : FpHyperplaneSy
       rw [hLHS, hRHS, Int.mul_add, Int.mul_one] at htot
       omega
 
-/-! ### Part 3: Unconditional Meshulam-Roth Induction (`r₃(𝔽_p^n) ≤ 4 · p^n / n`, ALL odd primes `p ≥ 3`) -/
+/-! ### Part 3. Integer recurrence and its hypotheses -/
 
 theorem four_mul_pow_ge_mul_succ (p : Nat) (hp3 : 3 ≤ p) :
     ∀ k : Nat, k * (k + 1) ≤ 4 * p ^ (k + 1) := by
@@ -613,14 +583,8 @@ theorem four_mul_pow_ge_mul_succ (p : Nat) (hp3 : 3 ≤ p) :
           _ = 3 * ((t + 1) * (t + 1 + 1)) := Nat.mul_assoc _ _ _
       exact Nat.le_trans hle3 (Nat.le_trans h3 hge3)
 
-/-- **UNCONDITIONAL ALL-ODD-PRIME MESHULAM-ROTH DENSITY RECURSION THEOREM:**
-    If `R(n)` is ANY sequence of 3-AP-free upper bounds (`R(n) < p^n` for `n ≥ 1`,
-    trivial since `{0, 1, 2}` is a 3-AP for `p ≥ 3`) satisfying the exact
-    hyperplane density-increment step proved in `hyperplane_density_increment_all_odd_p`:
-      whenever `R(n) > 0` and `R(n) < p^n`, there is a slice of size `c ≤ R(n - 1)` with
-      `2 (p^n - R(n)) (p · c - R(n)) ≥ R(n)² - p^n`,
-    then for EVERY odd prime `p ≥ 3` and EVERY dimension `n : Nat`:
-      **`n * R(n) ≤ 4 * p^n`** (i.e. `r₃(𝔽_p^n) ≤ 4 · p^n / n`, UNIFORM IN ALL ODD PRIMES `p ≥ 3`!). -/
+/-- An integer sequence satisfying the two hypotheses obeys the stated
+    bound. The recurrence is required at positive sizes and dimensions. -/
 theorem all_odd_prime_meshulam_roth_bound (p : Nat) (hp3 : 3 ≤ p) (R : Nat → Nat)
     (hR_lt : ∀ n, 1 ≤ n → R n < p ^ n)
     (hstep : ∀ n, 1 ≤ n → 0 < R n → R n < p ^ n →

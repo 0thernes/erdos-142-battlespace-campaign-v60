@@ -9,7 +9,11 @@ import check_lean as check
 class AuditTest(unittest.TestCase):
     def test_reports(self):
         names = check.names()
-        self.assertEqual(len(names), 67)
+        self.assertEqual(len(names), 78)
+        self.assertIn("CampaignV60.ShiftedBound.shifted_of_counts", names)
+        self.assertIn("CampaignV60.ShiftedBound.shift_three_fails", names)
+        self.assertIn("CampaignV60.RawMoments.bound_of_counts", names)
+        self.assertIn("CampaignV60.RawMoments.square_profile", names)
         plain = f"'{names[0]}' does not depend on any axioms"
         line = f"'{names[1]}' depends on axioms: [propext, Classical.choice, Quot.sound]"
         valid = plain + "\n" + line

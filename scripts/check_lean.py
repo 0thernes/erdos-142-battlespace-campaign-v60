@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-REPORTS = 67
+REPORTS = 78
 REPORT = re.compile(
     r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])"
 )
@@ -31,7 +31,7 @@ def names():
         match = re.fullmatch(r"#print axioms (CampaignV60\.[\w.]+)", line)
         require(match, "unexpected directive " + line)
         ordered.append(match[1])
-    require(len(ordered) == len(set(ordered)) == REPORTS, "review changes to the 67 audited names")
+    require(len(ordered) == len(set(ordered)) == REPORTS, "review changes to the 78 audited names")
     return ordered
 
 
