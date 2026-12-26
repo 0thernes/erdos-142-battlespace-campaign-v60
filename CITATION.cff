@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the formalization or its verification programs."
+title: "Erdős Problem #142 — Sovereign Battlespace Campaign v60.0"
+type: software
+version: "1.0.0"
+date-released: "2026-12-22"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+repository-code: "https://github.com/0thernes/erdos-142-battlespace-campaign-v60"
+url: "https://github.com/0thernes/erdos-142-battlespace-campaign-v60/releases/tag/v1.0.0"
+keywords:
+  - additive combinatorics
+  - arithmetic progressions
+  - Lean 4
+  - formal verification
